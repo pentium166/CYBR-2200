@@ -1,0 +1,11 @@
+Item,Path_or_ID,SHA256,Role,Notes
+Target_PCAP,Wireshark-tutorial-filter-expressions-1-of-5.pcap,194dea7c63543933f966cd5998bbe1ee19f37311f431895b4732598006027ef6,Investigation target,2659 frames
+Baseline_PCAP,M1 capture,221ad7aa01ecde7898c2b558f74e95fe9e9f5c71601297ad1713d49b5eb2e4e1,Baseline,1853 frames
+Timeline,timeline.csv,N/A,Derived,UTC events
+Posts_log,posts.log,N/A,Derived,HTTP POST extract
+DNS_log,dns.log,N/A,Derived,All DNS queries
+Runbooks,runbook_*.md,N/A,Procedure,Three operational
+Test_matrix,test_matrix.csv,N/A,Validation,Positive negative boundary
+Clean_run,clean_run_transcript.txt,N/A,Reproduction,Actual output
+Feedback_log,feedback_response_log.md,N/A,Process,M2 feedback responses
+AI_record,ai_verification_record.md,N/A,Process,AI critique evaluation

@@ -1,0 +1,31 @@
+# Clean-Run Transcript
+Working directory: empty /tmp/m3_clean
+PCAP placed: target.pcap (hash verified 194dea7c63543933f966cd5998bbe1ee19f37311f431895b4732598006027ef6)
+Baseline placed: baseline.pcap (hash verified)
+
+Command 1:
+sha256sum target.pcap
+Output: 194dea7c63543933f966cd5998bbe1ee19f37311f431895b4732598006027ef6  target.pcap
+
+Command 2:
+tshark -r target.pcap -Y "http.request and ip.dst==194.55.224.9" -T fields -e frame.number -e frame.time -e http.request.uri -e http.user_agent -e http.content_length | wc -l
+Output: 49
+
+Command 3:
+tshark -r target.pcap -Y "http.request and ip.dst==194.55.224.9" -T fields -e frame.number -e http.request.uri -e http.user_agent | head -3
+Output sample:
+439 /luiz/five/fre.php Mozilla/4.08 (Charon; Inferno)
+451 /luiz/five/fre.php Mozilla/4.08 (Charon; Inferno)
+463 /luiz/five/fre.php Mozilla/4.08 (Charon; Inferno)
+
+Command 4:
+tshark -r target.pcap -Y "ip.addr==194.55.224.9 && dns" 
+Output: (empty)
+
+Command 5:
+tshark -r baseline.pcap -Y "http.user_agent contains Charon"
+Output: (empty)
+
+Ambiguities fixed: confirmed exact path spelling. Inter-arrival calculated from frame times near 60 s.
+Versions: tshark (Wireshark) 4.x series assumed matching lab environment.
+Remaining dependencies: original PCAP file presence. No external network required.

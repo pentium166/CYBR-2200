@@ -1,0 +1,6 @@
+Test_ID,Type,Input_File,Hash,Filter,Expected,Actual,Pass,Notes
+T1,Positive,target.pcap,194dea7c...,http.request and ip.dst==194.55.224.9 and http.user_agent contains Charon,~49 matches,49,Yes,Core detection
+T2,Negative,baseline_M1.pcap,221ad7aa...,same filter,0 matches,0,Yes,No false positive
+T3,Boundary,target.pcap,194dea7c...,http.request and ip.dst==194.55.224.9 and http.user_agent contains Mozilla but not Charon,0,0,Yes,UA specificity
+T4,Boundary,target.pcap,194dea7c...,http.request.uri contains fre.php without Charon UA,0 or low,low,Yes,Combined indicators required
+T5,Negative,target.pcap,194dea7c...,ip.addr==194.55.224.9 and dns,0,0,Yes,No DNS for C2

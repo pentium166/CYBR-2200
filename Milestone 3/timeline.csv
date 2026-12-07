@@ -1,0 +1,8 @@
+Time_UTC,Endpoints,Frame_Ref,Observation,Interpretation
+2023-08-15 23:11:12.533,0.0.0.0 > 255.255.255.255,1,DHCP Request/ACK,Host obtains 10.8.15.101
+2023-08-15 23:11:12.648-23:11:14,DESKTOP-WIN11PC,8-33,NBNS registration,Host identifies on LAN
+2023-08-15 23:11:13.533-23:11:13.602,10.8.15.101 > 23.47.50.80:80,21 24,GET /connecttest.txt,Normal Windows connectivity check
+2023-08-15 23:12:37.713,10.8.15.101:49685 > 194.55.224.9:80,434,TCP SYN,First connection to C2 IP
+2023-08-15 23:12:37.863,10.8.15.101 > 194.55.224.9,439,POST /luiz/five/fre.php UA Charon Inferno,First Loki-style beacon
+2023-08-15 23:12:38.297,194.55.224.9 > 10.8.15.101,441,HTTP 404,Server accepts but returns 404
+2023-08-15 23:12:38-23:59,10.8.15.101 <> 194.55.224.9:80,439-2654,~49 POSTs ~60s interval,Persistent C2 beaconing
