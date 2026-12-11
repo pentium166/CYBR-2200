@@ -1,0 +1,61 @@
+
+=== Versions
+Fri Dec 11 03:28:48 UTC 2026
+Linux 6.18.44-fc-v1523
+Running as user "root" and group "root". This could be dangerous.
+TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
+Capinfos (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
+
+=== P1 preserve and verify
+HASH OK positive_u42_1 194dea7c63543933f966cd5998bbe1ee19f37311f431895b4732598006027ef6
+HASH OK negative_u42_2 e5b5a8c3ca594f997858d3c3d7bd8ed269731a601c1d56aa699035790e8816fc
+HASH OK negative_u42_3 25f96b92d437b13db4cc3adcd57f29e962cf67b08cb5cf4d3a4ca9be6480d620
+HASH OK negative_u42_4 33f7ab1d439a4e853f5024a324395088d9854a5fe4c9c045d2a8e5c1c4f8bef8
+HASH OK negative_u42_5 407a781bf73e5a9861717328131b171a7866d0a043cf6357e834379b27214218
+NOT RUN negative_m1_baseline (file not supplied)
+HASH OK boundary_synthetic e3e6f30efe9ba63f9d8894d5fb54f13a39784545469151806fc91bbadb9a2da0
+File name:           run_20261211T032848Z/work/Wireshark-tutorial-filter-expressions-1-of-5.pcap
+Number of packets:   2659
+Capture duration:    2872.652946 seconds
+First packet time:   2023-08-15 23:11:12.533749
+Last packet time:    2023-08-15 23:59:05.186695
+
+=== P2 packet to log
+POST requests: 49
+Message header words (version+type, little-endian): count
+      2 12002700
+     47 12002800
+Response status and body length: count
+      2 404	15
+     47 404	23
+Intervals >30s: 46 min=60.506 mean=60.560 max=60.775 ; intervals <=30s: 2
+DNS messages: 98
+DNS responses: 49
+DNS responses with an A record: 48
+DNS answers equal to 194.55.224.9: 0
+10.8.15.101          <-> 194.55.224.9             257 24 kB         294 38 kB         551 62 kB        85.179466000      2787.4735
+
+=== P3 detection tests
+positive_u42_1,v1,1.0,49,49,PASS
+positive_u42_1,v2,2.0,49,49,PASS
+positive_u42_1,hunt,1.0,49,49,PASS
+negative_u42_2,v1,1.0,0,0,PASS
+negative_u42_2,v2,2.0,0,0,PASS
+negative_u42_2,hunt,1.0,0,0,PASS
+negative_u42_3,v1,1.0,0,0,PASS
+negative_u42_3,v2,2.0,0,0,PASS
+negative_u42_3,hunt,1.0,0,0,PASS
+negative_u42_4,v1,1.0,0,0,PASS
+negative_u42_4,v2,2.0,0,0,PASS
+negative_u42_4,hunt,1.0,0,0,PASS
+negative_u42_5,v1,1.0,0,0,PASS
+negative_u42_5,v2,2.0,0,0,PASS
+negative_u42_5,hunt,1.0,0,0,PASS
+boundary_synthetic,v1,1.0,3,3,PASS
+boundary_synthetic,v2,2.0,3,3,PASS
+boundary_synthetic,hunt,1.0,7,7,PASS
+Boundary frames matched:
+  v1: 1 6 7 
+  v2: 1 2 8 
+  hunt: 1 2 3 5 6 8 9 
+FAIL rows: 0

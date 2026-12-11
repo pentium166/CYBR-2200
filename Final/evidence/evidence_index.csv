@@ -1,0 +1,14 @@
+id,supports,file_or_source,locator,how_to_reproduce
+E01,All findings,Unit 42 capture 1-of-5 (linked; not republished),SHA-256 194dea7c63543933f966cd5998bbe1ee19f37311f431895b4732598006027ef6,P1
+E02,F1 F3,evidence/posts.csv,frames 439-2654,P2
+E03,F2,Unit 42 capture 1-of-5,frames 439 451 (0x27); 463-2654 (0x28),P2 message header words
+E04,F4,evidence/dns.csv,all udp.port==53,P2; dns.a==194.55.224.9
+E05,F5,Unit 42 capture 1-of-5,frames 441 465 2656,filter http.response and ip.src==194.55.224.9
+E06,Protocol baseline,evidence/protocol_hierarchy.txt,whole capture,"tshark -r <capture> -q -z io,phs"
+E07,Conversation volume,evidence/ip_conversations.txt,551 frames with 194.55.224.9,P2
+E08,Timeline,evidence/timeline.csv,frames listed per row,tshark -t ud
+E09,Detection tests,detection/analyst_test_results.csv,per input and filter,P3
+E10,Boundary cases,detection/boundary_tests.pcap,frames 1-9,detection/make_boundary_pcap.py
+E11,Tool versions and run output,evidence/ai_assisted_run_transcript.txt,AI-assisted run; not the analyst's clean run,scripts/run_all.sh
+E12,Analyst clean run,evidence/analyst_clean_run_transcript.txt,"Windows, TShark 4.6.9, 2026-12-11 03:54 UTC",scripts/run_all.ps1
+E13,Baseline,private M1 capture,SHA-256 221ad7aa01ecde7898c2b558f74e95fe9e9f5c71601297ad1713d49b5eb2e4e1,M1; P3

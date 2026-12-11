@@ -1,0 +1,30 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+eth                                      frames:2659 bytes:979411
+  ip                                     frames:2651 bytes:979075
+    udp                                  frames:320 bytes:111407
+      dhcp                               frames:2 bytes:706
+      nbns                               frames:35 bytes:3850
+      mdns                               frames:30 bytes:2560
+      llmnr                              frames:5 bytes:375
+      dns                                frames:98 bytes:14253
+      nbdgm                              frames:27 bytes:6579
+        smb                              frames:27 bytes:6579
+          mailslot                       frames:27 bytes:6579
+            browser                      frames:27 bytes:6579
+      quic                               frames:123 bytes:83084
+        quic                             frames:1 bytes:1292
+    igmp                                 frames:24 bytes:1304
+    tcp                                  frames:2307 bytes:866364
+      http                               frames:100 bytes:25495
+        data-text-lines                  frames:50 bytes:12867
+        tcp.segments                     frames:49 bytes:12463
+      tls                                frames:593 bytes:325383
+        tcp.segments                     frames:110 bytes:90136
+          tls                            frames:41 bytes:43004
+      data                               frames:24 bytes:1320
+  arp                                    frames:8 bytes:336
+===================================================================

@@ -1,0 +1,4 @@
+# name | version | Wireshark/tshark display filter      (single source of truth; both scripts read this file)
+v1|1.0|http.request and ip.dst==194.55.224.9 and http.user_agent contains "Charon" and http.request.uri contains "fre.php"
+v2|2.0|http.request.method == "POST" and http.user_agent == "Mozilla/4.08 (Charon; Inferno)" and http.request.uri matches "/fre[.]php($|[?])"
+hunt|1.0|http.user_agent == "Mozilla/4.08 (Charon; Inferno)"
