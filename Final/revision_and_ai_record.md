@@ -54,7 +54,7 @@ Not retained
 
 **AI did:** wrote the filters, boundary file, scripts; found published protocol sources.
 
-**AI did not:** run the scripts automatically.
+**AI did not:** run the Windows script automatically.
 
 ## My verification
 | I checked | How | Result |
