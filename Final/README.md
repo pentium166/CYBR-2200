@@ -27,10 +27,12 @@ Reproduce the central result (49 POSTs) in two steps:
 powershell -ExecutionPolicy Bypass -File .\scripts\run_all.ps1 -Source C:\path\to\extracted\pcaps
 ```
 
+Tested with TShark 4.6.9 (Windows) and 4.2.2 (Linux). Times are UTC. To include the private baseline test, add `-Baseline "C:\path\to\baseline.pcapng"`; without it that test shows `NOT RUN`.
+
 Expected: `POST requests: 49` and `FAIL rows: 0`. Linux or macOS: `bash scripts/run_all.sh /path/to/pcaps`.
 
 ## AI Use & Verification
-AI assisted with hypothesis critique (earlier milestones) and with creating scripts for this final See the [revision and AI record](revision_and_ai_record.md) for what was checked and corrected.
+AI assisted with hypothesis critique (earlier milestones) and with creating scripts for this final. See the [revision and AI record](revision_and_ai_record.md) for what was checked and corrected.
 
 ## What I Learned
 - A 404 status does not mean a request failed

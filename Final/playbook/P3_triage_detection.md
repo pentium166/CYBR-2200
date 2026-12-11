@@ -16,6 +16,9 @@
 | v1 match only | Partial user agent or GET to the old IP | Review; likely imitation or variant |
 | No match | These indicators were not seen | **Not** a clean bill of health |
 
+## Acceptance checks
+Every tested input reports `HASH OK`; each filter count equals `expected.csv`; boundary frames are v1: 1, 6, 7; v2: 1, 2, 8; hunt: 1, 2, 3, 5, 6, 8, 9. An input marked `NOT RUN` is reported as untested, not passed.
+
 ## Detection validation
 | Input | Role | v1 | v2 | hunt |
 |---|---|---|---|---|

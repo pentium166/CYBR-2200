@@ -71,6 +71,8 @@ Commands are run by [scripts/run_all.sh](scripts/run_all.sh) and [scripts/run_al
 
 ![Annotated request in frame 439 and response in frame 465, with host and account data redacted.](images/annotated_exchange.png)
 
+Text version of the image: Frame 439 is `POST /luiz/five/fre.php HTTP/1.0` with user agent `Mozilla/4.08 (Charon; Inferno)`, `Host: 194.55.224.9`, `Content-Type: application/octet-stream`, `Content-Key: 65D340C8` and `Content-Length: 334`. The body starts `12 00 27 00` (version 0x12, type 0x27); the rest is redacted. Frame 465, the reply to frame 463, is `HTTP/1.0 404 Not Found`, `Content-Length: 23`; its body is `08 00 00 00 00 00 00 00` followed by `File not found.`
+
 ### F1. Repeated POSTs matching LokiBot indicators
 - **Observed (high):** 49 POSTs, each on its own TCP connection, to `/luiz/five/fre.php`, with user agent `Mozilla/4.08 (Charon; Inferno)`.
 - **Assessed (moderate to high):** LokiBot. [Cofense](https://cofense.com/blog/lokibot-phishing-malware-baseline/) documents this user agent and lists `fre.php` panels, including one on the same IP under a different path.
@@ -79,7 +81,7 @@ Commands are run by [scripts/run_all.sh](scripts/run_all.sh) and [scripts/run_al
 
 ### F2. Application data sent in the first two messages
 - **Observed (high):** body bytes begin `12 00 27 00` in frames 439 and 451 and `12 00 28 00` in the other 47. Frame 439 holds readable host and user strings.
-- **Assessed (moderate to high):** [Unit 42](https://unit42.paloaltonetworks.com/lokibot-spike-analysis/) describes type 0x27 as stolen application or credential data and 0x28 as a command request.
+- **Assessed (moderate to high):** [Navarrete et al., Unit 42](https://unit42.paloaltonetworks.com/lokibot-spike-analysis/) describe type 0x27 as stolen application or credential data and 0x28 as a command request.
 - **Reproduce:** procedure P2, "Message header words".
 - **Limitation:** the remaining data was not decompressed or validated. Contents are deliberately not reproduced here.
 
@@ -111,7 +113,7 @@ Commands are run by [scripts/run_all.sh](scripts/run_all.sh) and [scripts/run_al
 | C. Test or simulation tool imitating LokiBot | The capture is distributed as training material | Packets alone cannot separate imitation from the real thing | Provenance from the publisher; endpoint evidence |
 
 ## 8. Conclusion
-The evidence supports automated command-and-control style traffic matching LokiBot, including two messages of the application-data type. ATT&CK: [T1071.001 Web Protocols](https://attack.mitre.org/software/S0447/) (observed HTTP) and T1041 Exfiltration Over C2 Channel (supported by F2). Credential-access techniques reported for this family were **not** observed. No attacker attribution is made.
+The evidence supports automated command-and-control style traffic matching LokiBot, including two messages of the application-data type. ATT&CK: T1071.001 Web Protocols (observed HTTP) and T1041 Exfiltration Over C2 Channel (supported by F2). Credential-access techniques reported for this family were **not** observed. No attacker attribution is made. Family reference: [MITRE ATT&CK software entry for LokiBot (S0447)](https://attack.mitre.org/software/S0447/).
 
 **Next steps:** isolate and preserve the host; reset credentials from a clean device; search all sensors for the user agent, path and IP; collect endpoint process and persistence data.
 

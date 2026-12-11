@@ -11,6 +11,8 @@ Within 1.2 seconds the host sent three messages. The first two carry the header 
 ## One limitation: a 404 tells us less than it seems
 ![Request in frame 439 and response in frame 465 with six numbered notes. Account data is redacted.](images/annotated_exchange.png)
 
+Text version of the image: Frame 439 is `POST /luiz/five/fre.php HTTP/1.0` with user agent `Mozilla/4.08 (Charon; Inferno)`, `Host: 194.55.224.9`, `Content-Type: application/octet-stream`, `Content-Key: 65D340C8` and `Content-Length: 334`. The body starts `12 00 27 00` (version 0x12, type 0x27); the rest is redacted. Frame 465, the reply to frame 463, is `HTTP/1.0 404 Not Found`, `Content-Length: 23`; its body is `08 00 00 00 00 00 00 00` followed by `File not found.`
+
 Every reply was "404 Not Found". That does not show the server rejected anything: 47 replies carry 8 extra bytes ahead of the usual text. We do not know what those bytes mean, whether data was stored, or which program on the host sent it. Only endpoint and server evidence could settle that.
 
 ## One procedure you can reproduce
